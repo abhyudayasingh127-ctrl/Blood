@@ -1,0 +1,6 @@
+{
+  "name": "Kabir Chaura Blood Bank",
+  "description": "Offline-first Blood Bank Management System student/demo app with donor management, blood stock tracking, requests, WhatsApp integration, reports, and downloadable Android Kotlin project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
