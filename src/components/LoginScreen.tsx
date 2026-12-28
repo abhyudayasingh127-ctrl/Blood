@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AlertCircle, Eye, EyeOff, Lock, ShieldCheck, User } from 'lucide-react';
 import { useBloodBank } from '../context/BloodBankContext';
 import { verifyDemoCredentials } from '../utils/crypto';
+import loginPanelImg from '../assets/images/login_blood_bank_panel_1798454700878.jpg';
 import { BloodDropLogo } from './BloodDropLogo';
 
 export function LoginScreen() {
@@ -12,6 +13,7 @@ export function LoginScreen() {
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,13 +47,16 @@ export function LoginScreen() {
   return (
     <div className="min-h-dvh grid grid-cols-1 lg:grid-cols-12 bg-[#F6F7F9] dark:bg-[#0B0E14]">
       {/* Desktop architectural medical panel */}
-      <div className="hidden lg:flex lg:col-span-5 xl:col-span-6 relative overflow-hidden bg-slate-900">
-        <img
-          src="/src/assets/images/login_blood_bank_panel_1798454700878.jpg"
-          alt="Modern blood center laboratory reception desk"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+      <div className="hidden lg:flex lg:col-span-5 xl:col-span-6 relative overflow-hidden bg-gradient-to-br from-[#5A0E0E] via-[#3B0A0A] to-[#0F172A]">
+        {!imgFailed && (
+          <img
+            src={loginPanelImg}
+            alt="Modern blood center laboratory reception desk"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#3B0A0A]/90 via-[#1E0A0A]/45 to-[#0F172A]/25" />
         <div className="relative z-10 flex flex-col justify-between p-10 xl:p-14 text-white w-full">
           <div className="flex items-center gap-3">

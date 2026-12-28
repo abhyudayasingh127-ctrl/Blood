@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import {
   BarChart3,
   Bell,
@@ -15,7 +15,6 @@ import {
   Syringe,
   Users,
 } from 'lucide-react';
-import { AndroidExportView } from './components/AndroidExportView';
 import { AvailabilityView } from './components/AvailabilityView';
 import { BloodDropLogo } from './components/BloodDropLogo';
 import { DashboardView } from './components/DashboardView';
@@ -24,15 +23,22 @@ import { DonorsView } from './components/DonorsView';
 import { LoginScreen } from './components/LoginScreen';
 import { MoreHubView } from './components/MoreHubView';
 import { NotificationsView } from './components/NotificationsView';
-import { ReportsView } from './components/ReportsView';
 import { RequestsView } from './components/RequestsView';
 import { SettingsView } from './components/SettingsView';
 import { SplashScreen } from './components/SplashScreen';
 import { StockView } from './components/StockView';
+
 import { ToastContainer } from './components/ui/ToastContainer';
 import { WhatsAppModal } from './components/ui/WhatsAppModal';
 import { BloodBankProvider, useBloodBank } from './context/BloodBankContext';
 import type { NavTab } from './types/bloodBank';
+
+const ReportsView = lazy(() =>
+  import('./components/ReportsView').then((m) => ({ default: m.ReportsView })),
+);
+const AndroidExportView = lazy(() =>
+  import('./components/AndroidExportView').then((m) => ({ default: m.AndroidExportView })),
+);
 
 const PRIMARY_TABS: Array<{ id: NavTab; label: string; icon: typeof LayoutDashboard }> = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -251,7 +257,15 @@ function BloodBankShell() {
 
         {/* Scrollable Viewport */}
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
-          {renderScreen()}
+          <Suspense
+            fallback={
+              <div className="py-16 text-center text-sm text-slate-500 dark:text-slate-400">
+                Loading view…
+              </div>
+            }
+          >
+            {renderScreen()}
+          </Suspense>
         </main>
       </div>
 
